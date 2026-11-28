@@ -1,7 +1,7 @@
 package com.krakedev.aliens;
 
 public class Alien {
-	
+
 	private int tamanio;
 	private String color;
 	private int numeroOjos;
@@ -11,7 +11,7 @@ public class Alien {
 	private double precioOjo;
 	private double precioCuerpo;
 	private double precioTotal;
-	
+
 	public Alien(int tamanio, String color) {
 		if (tamanio < 5) {
 			this.tamanio = 5;
@@ -29,7 +29,7 @@ public class Alien {
 		this.precioOjo = this.tamanio * 0.05;
 		this.precioTotal = 0;
 	}
-	
+
 	public int getTamanio() {
 		return tamanio;
 	}
@@ -61,13 +61,14 @@ public class Alien {
 	public double getPrecioCuerpo() {
 		return precioCuerpo;
 	}
-	
+
 	public boolean agregarBrazos(int cantidad) {
 		int totalExtremidades;
 		totalExtremidades = numeroBrazos + numeroPies + cantidad;
 
 		if (totalExtremidades <= 10) {
 			numeroBrazos = numeroBrazos + cantidad;
+			calcularPrecioTotal();
 			return true;
 		} else {
 			return false;
@@ -80,12 +81,13 @@ public class Alien {
 
 		if (totalExtremidades <= 10) {
 			numeroPies = numeroPies + cantidad;
+			calcularPrecioTotal();
 			return true;
 		} else {
 			return false;
 		}
 	}
-	
+
 	public boolean agregarOjos(int cantidad) {
 		int maximoOjos;
 
@@ -99,12 +101,23 @@ public class Alien {
 
 		if (numeroOjos + cantidad <= maximoOjos) {
 			numeroOjos = numeroOjos + cantidad;
+			calcularPrecioTotal();
 			return true;
 		} else {
 			return false;
 		}
 	}
-	
+
+	public double getPrecioTotal() {
+		return precioTotal;
+	}
+
+	public void calcularPrecioTotal() {
+		int totalExtremidades;
+		totalExtremidades = numeroBrazos + numeroPies;
+		precioTotal = precioCuerpo + (totalExtremidades * precioExtremidad) + (numeroOjos * precioOjo);
+	}
+
 	public void imprimir() {
 		String mensaje;
 
@@ -114,4 +127,5 @@ public class Alien {
 				+ " , Precio cuerpo: " + precioCuerpo + " , Precio total: " + precioTotal;
 		System.out.println(mensaje);
 	}
+
 }
