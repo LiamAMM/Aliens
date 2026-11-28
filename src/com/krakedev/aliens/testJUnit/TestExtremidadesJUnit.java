@@ -36,7 +36,7 @@ public class TestExtremidadesJUnit {
 		assertEquals(0, verde.getNumeroBrazos());
 	}
 
-	// Casos limite
+	// Casos del limite
 
 	@Test
 	public void testAgregarBrazosHastaElLimite() {
