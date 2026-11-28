@@ -61,4 +61,14 @@ public class Alien {
 	public double getPrecioCuerpo() {
 		return precioCuerpo;
 	}
+	
+	public void imprimir() {
+		String mensaje;
+
+		mensaje = "Tamanio: " + tamanio + " , Color: " + color + " , Numero de ojos: " + numeroOjos
+				+ " , Numero de brazos: " + numeroBrazos + " , Numero de pies: " + numeroPies
+				+ " , Precio extremidad: " + precioExtremidad + " , Precio ojo: " + precioOjo
+				+ " , Precio cuerpo: " + precioCuerpo + " , Precio total: " + precioTotal;
+		System.out.println(mensaje);
+	}
 }
